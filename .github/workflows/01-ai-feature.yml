@@ -31,9 +31,12 @@ jobs:
           git config user.email "ai-bot@turicsaba.hu"
           git checkout -b "feat/issue-${{ github.event.issue.number }}"
 
-      - name: Run Claude Code headless
+      - name: Run Claude Code with DeepSeek
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: https://api.deepseek.com/anthropic
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.DEEPSEEK_API_KEY }}
+          ANTHROPIC_MODEL: deepseek-chat
+          ANTHROPIC_SMALL_FAST_MODEL: deepseek-chat
         run: |
           claude -p "Implement GitHub Issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}. Details: ${{ github.event.issue.body }}. Write code and tests, then ensure tests pass." \
             --allowedTools "Bash,Edit,Write,Read,Glob,Grep"

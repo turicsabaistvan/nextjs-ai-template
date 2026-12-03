@@ -46,10 +46,13 @@ jobs:
             --title "feat: automated implementation for #${ISSUE_NUM}" \
             --body "Automated implementation and tests passed all quality gates. Closes #${ISSUE_NUM}"
 
-      - name: On Failure - Self-Heal (Max 2 Loops)
+      - name: On Failure - Self-Heal with DeepSeek (Max 2 Loops)
         if: steps.test_step.outcome == 'failure'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: https://api.deepseek.com/anthropic
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.DEEPSEEK_API_KEY }}
+          ANTHROPIC_MODEL: deepseek-chat
+          ANTHROPIC_SMALL_FAST_MODEL: deepseek-chat
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"

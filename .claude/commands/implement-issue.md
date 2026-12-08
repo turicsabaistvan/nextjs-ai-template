@@ -1,5 +1,4 @@
-Implement the requested GitHub issue end-to-end:
-1. Review existing project structure in `src/` and `tests/`.
-2. Design the database/backend changes and Next.js UI components following `.claude/skills/nextjs-fullstack.md`.
-3. Write unit and Playwright E2E tests following `.claude/skills/testing-quality-gates.md`.
-4. Run lint, type-check, and tests, fixing any errors until everything is green.
+Diagnose and fix a failing CI pipeline:
+1. Run `npm run lint`, `npx tsc --noEmit`, and `npm test` to reproduce the exact failure.
+2. Identify the root cause in application code or test setup—do not delete or skip failing tests to make CI pass.
+3. Apply a minimal, clean fix and re-run all checks to verify green status.
